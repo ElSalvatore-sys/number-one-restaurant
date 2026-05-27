@@ -24,7 +24,7 @@ function once(el, attr) {
 
 // ---------- 1. Reveal on scroll --------------------------------------------
 function revealOnScroll() {
-  const targets = document.querySelectorAll('.reveal:not([data-revealBound])');
+  const targets = document.querySelectorAll('.reveal:not([data-revealBound]), .reveal-left:not([data-revealBound]), .reveal-right:not([data-revealBound])');
   if (!targets.length) return;
 
   const io = new IntersectionObserver(

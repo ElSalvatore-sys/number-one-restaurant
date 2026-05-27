@@ -28,6 +28,7 @@ import { useState } from 'react';
         onClick={onClose}
       >
         <div
+          className="modal-panel"
           style={{ background: B.night, border: `1px solid rgba(245,230,211,0.18)`, maxWidth: 660, width: '100%', maxHeight: '88vh', overflowY: 'auto', padding: '48px 48px 40px', position: 'relative' }}
           onClick={e => e.stopPropagation()}
         >
@@ -37,7 +38,7 @@ import { useState } from 'react';
             aria-label="Schließen"
           >✕</button>
           <div style={{ ...bStyles.mono, fontSize: 11, color: B.amber, letterSpacing: '0.12em', marginBottom: 8 }}>{eyebrow}</div>
-          <h2 style={{ ...bStyles.display, fontSize: 48, margin: '0 0 32px' }}>{headline}</h2>
+          <h2 className="modal-heading" style={{ ...bStyles.display, fontSize: 48, margin: '0 0 32px' }}>{headline}</h2>
           {children}
         </div>
       </div>
@@ -177,7 +178,6 @@ import { useState } from 'react';
   }
 
   function Nav() {
-    // Map labels to anchor IDs of the sections below. Smooth-scrolled by animations.js.
     const navItems = [
       { label: 'Karte',     id: 'karte' },
       { label: 'Der Laden', id: 'laden' },
@@ -189,12 +189,11 @@ import { useState } from 'react';
         <a href="#top" className="nav-link" style={{ ...bStyles.display, fontSize: 22, letterSpacing: '-0.03em', color: B.cream, textDecoration: 'none' }}>
           NO<span style={{ color: B.amber }}>1.</span>
         </a>
-        <div style={{ marginLeft: 48, display: 'flex', gap: 28, fontSize: 13, ...bStyles.grotesk, fontWeight: 500 }}>
+        <div className="nav-links" style={{ marginLeft: 48, display: 'flex', gap: 28, fontSize: 13, ...bStyles.grotesk, fontWeight: 500 }}>
           {navItems.map((t) => (
             <a key={t.id} href={`#${t.id}`} className="nav-link" style={{ color: B.cream, textDecoration: 'none', opacity: 0.8 }}>{t.label}</a>
           ))}
         </div>
-        {/* "Bestellen →" CTA intentionally removed — no live ordering yet. */}
         <div style={{ marginLeft: 'auto', display: 'flex', gap: 10, alignItems: 'center' }}>
           <span style={bStyles.tag}>
             <span className="pulse-dot" style={{ width: 6, height: 6, background: B.amber, borderRadius: '50%', color: B.amber }}/>
@@ -208,19 +207,19 @@ import { useState } from 'react';
   function Hero() {
     return (
       <section id="laden" style={{ position: 'relative', padding: '48px 56px 72px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 56, alignItems: 'center' }}>
+        <div className="hero-grid" style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 56, alignItems: 'center' }}>
           <div className="hero-stage">
             <div style={{ ...bStyles.mono, fontSize: 12, color: B.amber, marginBottom: 32, display: 'flex', gap: 18 }}>
               <span>WIESBADEN-MITTE</span><span>·</span><span>MORITZSTR. 60</span><span>·</span><span>4,8 ★</span>
             </div>
-            <h1 style={{ ...bStyles.display, fontSize: 188, margin: 0, color: B.cream }}>
+            <h1 className="hero-h1" style={{ ...bStyles.display, fontSize: 188, margin: 0, color: B.cream }}>
               NUMBER<br/>
               <span style={{ color: B.amber }}>ONE.</span>
             </h1>
             <p style={{ marginTop: 32, maxWidth: 480, fontSize: 17, lineHeight: 1.55, color: 'rgba(245,230,211,0.75)' }}>
               Am Spieß geschichtet, frisch ins geröstete Brot. Hähnchen, Fleisch oder knusprige Falafel – mit Knoblauchsoße und Essiggurken. Handgemacht.
             </p>
-            <div style={{ marginTop: 36, display: 'flex', gap: 12, alignItems: 'center' }}>
+            <div style={{ marginTop: 36, display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
               <a
                 href="tel:+491784932645"
                 className="btn-amber"
@@ -228,13 +227,13 @@ import { useState } from 'react';
                 ANRUFEN <Icon name="arrow" size={18}/>
               </a>
               <a href="#karte" className="nav-link" style={{ color: B.cream, padding: '18px 0', ...bStyles.grotesk, fontSize: 14, fontWeight: 500, textDecoration: 'underline', textUnderlineOffset: 4 }}>
-                oder runter scrollen zur Karte
+                oder zur Karte scrollen
               </a>
             </div>
           </div>
           <div style={{ position: 'relative' }} className="hero-photo">
             <Photo src={P.heroB} alt="Shawarma frisch vom Spieß" style={{ width: '100%', aspectRatio: '4/5', filter: 'contrast(1.05) saturate(0.95)' }} />
-            <div style={{ position: 'absolute', bottom: -28, left: -28, background: B.amber, color: B.night, padding: '20px 24px', minWidth: 240 }}>
+            <div className="hero-badge" style={{ position: 'absolute', bottom: -28, left: -28, background: B.amber, color: B.night, padding: '20px 24px', minWidth: 240 }}>
               <div style={{ ...bStyles.mono, fontSize: 10, letterSpacing: '0.12em' }}>NO. 001 · SIGNATURE</div>
               <div style={{ ...bStyles.display, fontSize: 32, marginTop: 6 }}>SHAWARMA</div>
               <div style={{ ...bStyles.mono, fontSize: 11, marginTop: 8, display: 'flex', justifyContent: 'space-between' }}>
@@ -248,10 +247,6 @@ import { useState } from 'react';
   }
 
   function MetricsStrip() {
-    // Each item has a numeric `n` for the count-up animation, a prefix/suffix
-    // for unit characters, and a `static` flag for entries that don't animate
-    // (the "35–50" range and the "4,5★" rating both contain non-numeric chars
-    // that don't make sense to count).
     const items = [
       { static: '4,8★',                             v: 'Google-Bewertung' },
       { n: 81,  prefix: '',  suffix: '',            v: '81 Bewertungen' },
@@ -260,7 +255,7 @@ import { useState } from 'react';
       { static: '12–00',                            v: 'Fr – Sa' },
     ];
     return (
-      <section className="reveal" style={{ padding: '32px 56px', borderTop: `1px solid rgba(245,230,211,0.12)`, borderBottom: `1px solid rgba(245,230,211,0.12)`, display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)' }}>
+      <section className="reveal metrics-grid" style={{ padding: '32px 56px', borderTop: `1px solid rgba(245,230,211,0.12)`, borderBottom: `1px solid rgba(245,230,211,0.12)`, display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)' }}>
         {items.map((it, i) => (
           <div key={i} style={{ padding: '0 24px', borderLeft: i === 0 ? 'none' : `1px solid rgba(245,230,211,0.12)` }}>
             {it.static ? (
@@ -285,10 +280,10 @@ import { useState } from 'react';
   function SignaturePoster() {
     return (
       <section id="karte" className="reveal" style={{ padding: '96px 56px' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 48 }}>
+        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 48, flexWrap: 'wrap', gap: 24 }}>
           <div>
             <div style={{ ...bStyles.mono, fontSize: 12, color: B.amber, letterSpacing: '0.12em' }}>DIE DREI</div>
-            <h2 style={{ ...bStyles.display, fontSize: 104, margin: '8px 0 0' }}>
+            <h2 className="section-heading" style={{ ...bStyles.display, fontSize: 104, margin: '8px 0 0' }}>
               DIE KERN<span style={{ color: B.amber }}>-</span>KARTE.
             </h2>
           </div>
@@ -297,9 +292,9 @@ import { useState } from 'react';
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 24 }}>
+        <div className="cards-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 24 }}>
           {M.smash.items.map((it, i) => (
-            <article key={it.name} className="burger-card" style={{ background: 'rgba(245,230,211,0.04)', border: `1px solid rgba(245,230,211,0.12)`, padding: 0, display: 'flex', flexDirection: 'column' }}>
+            <article key={it.name} className="burger-card reveal" style={{ background: 'rgba(245,230,211,0.04)', border: `1px solid rgba(245,230,211,0.12)`, padding: 0, display: 'flex', flexDirection: 'column' }}>
               <div style={{ overflow: 'hidden' }}>
                 <Photo src={P[it.photo]} alt={it.name} className="card-photo" style={{ width: '100%', aspectRatio: '1/1', filter: 'contrast(1.08) saturate(0.9)' }}>
                   <div style={{ position: 'absolute', top: 16, left: 16, ...bStyles.mono, fontSize: 10, letterSpacing: '0.1em', color: B.amber }}>№ 00{i + 1}</div>
@@ -326,10 +321,10 @@ import { useState } from 'react';
   function SideMenu() {
     const groups = [M.classics, M.beilagen, M.andere];
     return (
-      <section className="reveal" style={{ padding: '72px 56px', background: 'rgba(245,230,211,0.03)', borderTop: `1px solid rgba(245,230,211,0.12)`, borderBottom: `1px solid rgba(245,230,211,0.12)` }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 40 }}>
-          {groups.map((g) => (
-            <div key={g.title}>
+      <section className="reveal r-pad" style={{ padding: '72px 56px', background: 'rgba(245,230,211,0.03)', borderTop: `1px solid rgba(245,230,211,0.12)`, borderBottom: `1px solid rgba(245,230,211,0.12)` }}>
+        <div className="menu-groups" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 40 }}>
+          {groups.map((g, gi) => (
+            <div key={g.title} className="reveal menu-group-item" style={{ transitionDelay: `${gi * 0.1}s` }}>
               <div style={{ ...bStyles.mono, fontSize: 11, color: B.amber, letterSpacing: '0.12em', marginBottom: 8 }}>—— {g.title.toUpperCase()}</div>
               <h3 style={{ ...bStyles.display, fontSize: 28, margin: 0, marginBottom: 14 }}>{g.subtitle}</h3>
               <div style={{ marginTop: 16 }}>
@@ -350,7 +345,7 @@ import { useState } from 'react';
         <div style={{ marginTop: 56 }}>
           <div style={{ ...bStyles.mono, fontSize: 11, color: B.amber, letterSpacing: '0.12em', marginBottom: 8 }}>—— {M.drinks.title.toUpperCase()}</div>
           <h3 style={{ ...bStyles.display, fontSize: 28, margin: '0 0 20px' }}>{M.drinks.items.length} alkoholfreie Optionen.</h3>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px 24px' }}>
+          <div className="drinks-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px 24px' }}>
             {M.drinks.items.map((it) => (
               <div key={it.name} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 0', borderBottom: `1px dotted rgba(245,230,211,0.2)`, fontSize: 13 }}>
                 <span>{it.name}</span>
@@ -370,14 +365,13 @@ import { useState } from 'react';
     const mapsLink  = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
 
     return (
-      <section id="stunden" className="reveal" style={{ padding: '96px 56px', display: 'grid', gridTemplateColumns: '1fr 1.1fr', gap: 48, alignItems: 'stretch' }}>
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
+      <section id="stunden" className="reveal location-grid" style={{ padding: '96px 56px', display: 'grid', gridTemplateColumns: '1fr 1.1fr', gap: 48, alignItems: 'stretch' }}>
+        <div className="reveal reveal-left" style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ ...bStyles.mono, fontSize: 12, color: B.amber, letterSpacing: '0.12em' }}>BESUCH UNS</div>
           <h2 style={{ ...bStyles.display, fontSize: 64, margin: '8px 0 40px' }}>
             NUMBER<span style={{ color: B.amber }}> ONE.</span>
           </h2>
 
-          {/* contact rows */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0, borderTop: `1px solid rgba(245,230,211,0.15)` }}>
             <div style={{ padding: '20px 0', borderBottom: `1px solid rgba(245,230,211,0.12)`, display: 'grid', gridTemplateColumns: '120px 1fr', alignItems: 'baseline', gap: 16 }}>
               <div style={{ ...bStyles.mono, fontSize: 11, color: 'rgba(245,230,211,0.5)', letterSpacing: '0.12em' }}>ADRESSE</div>
@@ -392,7 +386,6 @@ import { useState } from 'react';
               </a>
             </div>
 
-            {/* hours */}
             <div style={{ padding: '24px 0 4px' }}>
               <div style={{ ...bStyles.mono, fontSize: 11, color: 'rgba(245,230,211,0.5)', letterSpacing: '0.12em', marginBottom: 14 }}>OEFFNUNGSZEITEN</div>
               {L.hours.map((h, i) => (
@@ -406,7 +399,7 @@ import { useState } from 'react';
         </div>
 
         {/* Map area — click-to-load so Google Maps iframe only connects on user request */}
-        <div style={{ position: 'relative', minHeight: 580, overflow: 'hidden', border: `1px solid rgba(245,230,211,0.12)` }}>
+        <div className="location-map reveal reveal-right" style={{ position: 'relative', minHeight: 580, overflow: 'hidden', border: `1px solid rgba(245,230,211,0.12)` }}>
           {mapLoaded ? (
             <>
               <iframe
@@ -455,30 +448,30 @@ import { useState } from 'react';
   }
 
   function Footer({ onImpressum, onDatenschutz }) {
-    const linkStyle = { background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(245,230,211,0.55)', fontSize: 12, padding: 0, display: 'block', lineHeight: 1.8, ...bStyles.grotesk, textAlign: 'left' };
+    const linkStyle = { background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(245,230,211,0.55)', fontSize: 12, padding: 0, display: 'block', lineHeight: 1.8, fontFamily: "'Space Grotesk', 'Inter Tight', sans-serif", textAlign: 'left' };
     return (
       <footer id="kontakt" className="reveal" style={{ padding: '48px 56px 32px', borderTop: `1px solid rgba(245,230,211,0.12)` }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr 1fr 1fr', gap: 32 }}>
-          <div>
+        <div className="footer-grid" style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr 1fr 1fr', gap: 32 }}>
+          <div className="reveal">
             <div style={{ ...bStyles.display, fontSize: 56 }}>NUMBER<span style={{ color: B.amber }}> 1.</span></div>
             <div style={{ fontSize: 13, color: 'rgba(245,230,211,0.5)', marginTop: 12, maxWidth: 280 }}>Shawarma & Falafel. Wiesbaden-Mitte.</div>
           </div>
-          <div>
+          <div className="reveal" style={{ transitionDelay: '0.1s' }}>
             <div style={{ ...bStyles.mono, fontSize: 11, color: B.amber, letterSpacing: '0.1em', marginBottom: 10 }}>BESUCH</div>
             <div style={{ fontSize: 13, lineHeight: 1.8 }}>{L.street}<br/>{L.city}</div>
           </div>
-          <div>
+          <div className="reveal" style={{ transitionDelay: '0.2s' }}>
             <div style={{ ...bStyles.mono, fontSize: 11, color: B.amber, letterSpacing: '0.1em', marginBottom: 10 }}>FOLGEN</div>
             <div style={{ fontSize: 13, lineHeight: 1.8 }}>Google · +49 178 4932645</div>
           </div>
-          <div>
+          <div className="reveal" style={{ transitionDelay: '0.3s' }}>
             <div style={{ ...bStyles.mono, fontSize: 11, color: B.amber, letterSpacing: '0.1em', marginBottom: 10 }}>LEGAL</div>
             <button style={linkStyle} onClick={onImpressum}>Impressum</button>
             <button style={linkStyle} onClick={onDatenschutz}>Datenschutz</button>
             <span style={{ fontSize: 12, lineHeight: 1.8, color: 'rgba(245,230,211,0.55)' }}>AGB</span>
           </div>
         </div>
-        <div style={{ marginTop: 32, paddingTop: 20, borderTop: `1px solid rgba(245,230,211,0.1)`, display: 'flex', justifyContent: 'space-between', ...bStyles.mono, fontSize: 10, color: 'rgba(245,230,211,0.4)', letterSpacing: '0.1em' }}>
+        <div style={{ marginTop: 32, paddingTop: 20, borderTop: `1px solid rgba(245,230,211,0.1)`, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, fontFamily: "'JetBrains Mono', ui-monospace, monospace", fontSize: 10, color: 'rgba(245,230,211,0.4)', letterSpacing: '0.1em' }}>
           <span>© 2026 NUMBER ONE RESTAURANT</span>
           <span>{L.ownerLine.toUpperCase()}</span>
         </div>

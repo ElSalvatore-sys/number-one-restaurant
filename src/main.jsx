@@ -10,6 +10,7 @@ import './shared.jsx';     // window.BRAND, window.PHOTOS, window.MENU, window.P
 import './direction-b.jsx';// window.DirectionB = function DirectionB() { ... }
 import './styles.css';
 import './animations.css'; // keyframes, transitions, reveal classes
+import './mobile.css';     // responsive breakpoints — overrides inline styles
 import './animations.js';  // IntersectionObserver reveal, count-up, sticky nav, smooth scroll
 
 const DirectionB = window.DirectionB;

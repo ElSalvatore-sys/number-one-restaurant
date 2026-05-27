@@ -1,0 +1,147 @@
+/* ==========================================================================
+   Number One Restaurant — mobile.css
+   Responsive overrides. All !important because direction-b uses inline styles.
+   Breakpoints: 900px (tablet) · 600px (phone) · 400px (small phone)
+   ========================================================================== */
+
+/* ---- Tablet (≤ 900px) -------------------------------------------------- */
+@media (max-width: 900px) {
+
+  /* Nav */
+  .site-nav { padding: 16px 28px !important; }
+
+  /* Hero */
+  section#laden { padding: 40px 28px 64px !important; }
+  .hero-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+  .hero-h1 { font-size: 110px !important; }
+
+  /* Metrics */
+  .metrics-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    padding: 24px 28px !important;
+  }
+  .metrics-grid > div:nth-child(4) { border-top: 1px solid rgba(245,230,211,0.12) !important; }
+  .metrics-grid > div:nth-child(5) { border-top: 1px solid rgba(245,230,211,0.12) !important; }
+
+  /* Cards */
+  section#karte { padding: 64px 28px !important; }
+  .section-heading { font-size: 72px !important; }
+  .cards-grid { grid-template-columns: 1fr 1fr !important; }
+
+  /* Side menu */
+  .menu-groups { grid-template-columns: 1fr 1fr !important; gap: 32px !important; }
+  .drinks-grid { grid-template-columns: repeat(3, 1fr) !important; }
+  .r-pad { padding: 60px 28px !important; }
+
+  /* Location */
+  section#stunden { padding: 64px 28px !important; }
+  .location-grid { grid-template-columns: 1fr !important; gap: 36px !important; }
+  .location-map { min-height: 400px !important; }
+
+  /* Footer */
+  footer#kontakt { padding: 40px 28px 28px !important; }
+  .footer-grid { grid-template-columns: 1fr 1fr !important; gap: 28px !important; }
+}
+
+/* ---- Phone (≤ 600px) --------------------------------------------------- */
+@media (max-width: 600px) {
+
+  /* Nav */
+  .site-nav { padding: 14px 20px !important; }
+  .nav-links { display: none !important; }
+  .nav-stuck {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+  /* Spacer shrinks to match collapsed nav */
+  .nav-spacer.is-active { height: 52px !important; }
+
+  /* Hero */
+  section#laden { padding: 36px 20px 56px !important; }
+  .hero-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .hero-h1 { font-size: 72px !important; }
+  /* The absolute chip at bottom:-28 left:-28 overflows on phone — hide it */
+  .hero-badge { display: none !important; }
+
+  /* Ticker font tightens slightly on small screens */
+  .ticker-strip { font-size: 12px !important; }
+
+  /* Metrics — 2 cols, last item spans both */
+  .metrics-grid {
+    grid-template-columns: 1fr 1fr !important;
+    padding: 20px 20px !important;
+  }
+  .metrics-grid > div { padding: 12px 14px !important; }
+  .metrics-grid > div:nth-child(1) { border-left: none !important; }
+  .metrics-grid > div:nth-child(3) { border-left: none !important; }
+  .metrics-grid > div:nth-child(3),
+  .metrics-grid > div:nth-child(4) {
+    border-top: 1px solid rgba(245,230,211,0.12) !important;
+  }
+  /* 5th item: full width */
+  .metrics-grid > div:nth-child(5) {
+    grid-column: 1 / -1 !important;
+    border-left: none !important;
+    border-top: 1px solid rgba(245,230,211,0.12) !important;
+    text-align: center !important;
+    padding: 16px 14px !important;
+  }
+
+  /* Cards */
+  section#karte { padding: 56px 20px !important; }
+  .section-heading { font-size: 48px !important; }
+  .cards-grid { grid-template-columns: 1fr !important; }
+  /* Stagger cards on reveal — delays applied here so they work on all screens */
+  .cards-grid .reveal:nth-child(2) { transition-delay: 0.12s !important; }
+  .cards-grid .reveal:nth-child(3) { transition-delay: 0.24s !important; }
+
+  /* Side menu */
+  .r-pad { padding: 48px 20px !important; }
+  .menu-groups { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .drinks-grid { grid-template-columns: 1fr 1fr !important; }
+
+  /* Location */
+  section#stunden { padding: 56px 20px !important; }
+  .location-grid { grid-template-columns: 1fr !important; gap: 28px !important; }
+  .location-map { min-height: 300px !important; }
+
+  /* Footer */
+  footer#kontakt { padding: 40px 20px 24px !important; }
+  .footer-grid { grid-template-columns: 1fr 1fr !important; gap: 24px !important; }
+
+  /* Modal */
+  .modal-panel { padding: 32px 24px 28px !important; }
+  .modal-heading { font-size: 36px !important; }
+}
+
+/* ---- Small phone (≤ 400px) --------------------------------------------- */
+@media (max-width: 400px) {
+  .hero-h1 { font-size: 58px !important; }
+  .section-heading { font-size: 40px !important; }
+  .footer-grid { grid-template-columns: 1fr !important; }
+  .metrics-grid > div:nth-child(2) { border-left: none !important; }
+  .metrics-grid > div:nth-child(4) { border-left: none !important; }
+}
+
+/* ---- Card stagger on all screens (desktop too) -------------------------- */
+/* Cards in the 3-col grid enter viewport simultaneously; CSS delay staggers them. */
+.cards-grid .reveal:nth-child(1) { transition-delay: 0s; }
+.cards-grid .reveal:nth-child(2) { transition-delay: 0.12s; }
+.cards-grid .reveal:nth-child(3) { transition-delay: 0.24s; }
+
+/* Menu groups stagger */
+.menu-group-item:nth-child(1) { transition-delay: 0s; }
+.menu-group-item:nth-child(2) { transition-delay: 0.10s; }
+.menu-group-item:nth-child(3) { transition-delay: 0.20s; }
+
+/* Footer columns stagger */
+.footer-grid .reveal:nth-child(2) { transition-delay: 0.10s; }
+.footer-grid .reveal:nth-child(3) { transition-delay: 0.20s; }
+.footer-grid .reveal:nth-child(4) { transition-delay: 0.30s; }
+
+/* ---- Accessibility -------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .cards-grid .reveal,
+  .menu-group-item,
+  .footer-grid .reveal { transition-delay: 0ms !important; }
+}
