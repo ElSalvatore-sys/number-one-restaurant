@@ -123,6 +123,19 @@
   .metrics-grid > div:nth-child(4) { border-left: none !important; }
 }
 
+/* ---- Basket layout -------------------------------------------------------- */
+/* Mobile: hide desktop sidebar, pad footer so bar doesn't overlap content. */
+@media (max-width: 1023px) {
+  .basket-desktop { display: none !important; }
+  footer#kontakt { padding-bottom: calc(28px + 80px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+/* Desktop: hide mobile bar; shrink large headings to fit narrower content col. */
+@media (min-width: 1024px) {
+  .basket-bar { display: none !important; }
+  .page-with-basket .hero-h1    { font-size: 130px !important; }
+  .page-with-basket .section-heading { font-size: 80px !important; }
+}
+
 /* ---- Card stagger on all screens (desktop too) -------------------------- */
 /* Cards in the 3-col grid enter viewport simultaneously; CSS delay staggers them. */
 .cards-grid .reveal:nth-child(1) { transition-delay: 0s; }
@@ -138,6 +151,38 @@
 .footer-grid .reveal:nth-child(2) { transition-delay: 0.10s; }
 .footer-grid .reveal:nth-child(3) { transition-delay: 0.20s; }
 .footer-grid .reveal:nth-child(4) { transition-delay: 0.30s; }
+
+/* ---- RTL (Arabic) overrides ----------------------------------------------- */
+/* dir="rtl" is set on the root div by React when lang === 'ar'.
+   These fix absolute-positioned elements that inline styles can't auto-flip. */
+
+/* Nav: swap internal margins so logo stays on the right in RTL */
+[dir="rtl"] .nav-links {
+  margin-left: 0 !important;
+  margin-right: 48px !important;
+}
+
+/* Metrics: flip border-left dividers to border-right */
+[dir="rtl"] .metrics-grid > div {
+  border-left: none !important;
+  border-right: 1px solid rgba(245,230,211,0.12) !important;
+}
+[dir="rtl"] .metrics-grid > div:last-child {
+  border-right: none !important;
+}
+
+/* Cards: flip the top-left "№" overlay number */
+[dir="rtl"] .card-photo [style*="top: 16"][style*="left: 16"] {
+  left: auto !important;
+  right: 16px !important;
+}
+[dir="rtl"] .card-photo [style*="top: 16"][style*="right: 16"] {
+  right: auto !important;
+  left: 16px !important;
+}
+
+/* Location: the inline-set left/right for the hero-badge is already handled
+   in JSX via conditional isRTL, so no override needed there. */
 
 /* ---- Accessibility -------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {

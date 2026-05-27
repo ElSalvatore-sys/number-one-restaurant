@@ -5,9 +5,10 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 
-import './bootstrap.js';   // window.__resources = { heroA: '/img/heroA.jpg', ... }
-import './shared.jsx';     // window.BRAND, window.PHOTOS, window.MENU, window.Photo, window.Icon
-import './direction-b.jsx';// window.DirectionB = function DirectionB() { ... }
+import './bootstrap.js';      // window.__resources = { heroA: '/img/heroA.jpg', ... }
+import './shared.jsx';        // window.BRAND, window.PHOTOS, window.MENU, window.Photo, window.Icon
+import './translations.js';   // window.TRANSLATIONS = { de, en, ar }
+import './direction-b.jsx';   // window.DirectionB = function DirectionB() { ... }
 import './styles.css';
 import './animations.css'; // keyframes, transitions, reveal classes
 import './mobile.css';     // responsive breakpoints — overrides inline styles
