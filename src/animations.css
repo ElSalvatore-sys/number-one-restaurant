@@ -1,0 +1,197 @@
+/* ==========================================================================
+   Number One Restaurant — animations.css
+   ----------------------------------------------------------------------------
+   All motion lives here. CSS-only where possible (cheaper to render than JS,
+   composited on the GPU). IntersectionObserver in animations.js toggles the
+   .is-visible class on .reveal elements.
+
+   Respects prefers-reduced-motion — if the user has it on, animations
+   collapse to instant state changes.
+   ========================================================================== */
+
+/* ----- Section reveal-on-scroll ------------------------------------------- */
+/* Elements start hidden + slightly translated; .is-visible (added by JS when
+   the section scrolls into view) drops them into place with a 600ms ease. */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ----- Hero entrance ----------------------------------------------------- */
+/* Plays once on first paint. Staggered via animation-delay on children.
+   Each hero-stage child fades up sequentially. */
+.hero-stage > * {
+  opacity: 0;
+  animation: heroRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero-stage > *:nth-child(1) { animation-delay: 0.05s; }
+.hero-stage > *:nth-child(2) { animation-delay: 0.20s; }
+.hero-stage > *:nth-child(3) { animation-delay: 0.35s; }
+.hero-stage > *:nth-child(4) { animation-delay: 0.50s; }
+
+.hero-photo {
+  opacity: 0;
+  animation: heroPhotoIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+}
+
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes heroPhotoIn {
+  from { opacity: 0; transform: scale(1.06) translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* The "HALAL · 100%" rotated chip — does a tiny continuous wobble */
+.halal-chip {
+  animation: halalWobble 5s ease-in-out infinite;
+  transform-origin: center;
+}
+@keyframes halalWobble {
+  0%, 100% { transform: rotate(6deg); }
+  50%      { transform: rotate(8deg) translateY(-2px); }
+}
+
+/* The "jetzt offen" pulse dot in the nav */
+.pulse-dot {
+  animation: pulseDot 1.8s ease-in-out infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 8px currentColor; opacity: 1; }
+  50%      { box-shadow: 0 0 14px currentColor, 0 0 22px currentColor; opacity: 0.85; }
+}
+
+/* ----- Ticker marquee ---------------------------------------------------- */
+/* The Ticker renders 6 copies of its content in a row. We slide the whole
+   strip leftward by exactly 1/6 of its width — so the loop is seamless. */
+.ticker-strip {
+  display: flex;
+  white-space: nowrap;
+  animation: tickerSlide 40s linear infinite;
+  will-change: transform;
+}
+.ticker-strip:hover { animation-play-state: paused; }
+@keyframes tickerSlide {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-16.6667%); } /* 1/6 of 6 copies */
+}
+
+/* ----- Signature card hover ---------------------------------------------- */
+/* Whole card lifts slightly; inner photo container (.card-photo) magnifies
+   its background by 6% on hover. The amber bottom border slides in. */
+.burger-card {
+  position: relative;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease,
+              box-shadow 0.5s ease;
+}
+.burger-card::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 3px;
+  background: var(--ab-amber, #B45309);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.burger-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(245, 230, 211, 0.28) !important;
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.6);
+}
+.burger-card:hover::after { transform: scaleX(1); }
+
+/* The Photo div inside the card — magnify its bg-image on parent hover. */
+.burger-card .card-photo {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.7s ease;
+  transform-origin: center;
+}
+.burger-card:hover .card-photo {
+  transform: scale(1.05);
+  filter: contrast(1.12) saturate(1) !important;
+}
+
+/* ----- Amber CTA buttons ------------------------------------------------- */
+/* CTA + "Route planen →" chip. Press-down on :active. */
+.btn-amber {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+.btn-amber:hover {
+  background: #D97706 !important;
+  box-shadow: 0 8px 20px -8px rgba(217, 119, 6, 0.6);
+}
+.btn-amber:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+/* ----- Nav-link hover underline ----------------------------------------- */
+.nav-link {
+  position: relative;
+  transition: opacity 0.2s ease;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -6px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover {
+  opacity: 1 !important;
+  cursor: pointer;
+}
+.nav-link:hover::after { transform: scaleX(1); }
+
+/* ----- Sticky nav -------------------------------------------------------- */
+/* .nav-stuck is added by JS once user scrolls past the hero. */
+.site-nav {
+  transition: background 0.3s ease, backdrop-filter 0.3s ease,
+              padding 0.3s ease, border-color 0.3s ease;
+}
+.site-nav.nav-stuck {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  background: rgba(14, 11, 8, 0.78);
+  backdrop-filter: saturate(140%) blur(14px);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  padding-top: 14px !important;
+  padding-bottom: 14px !important;
+  border-bottom-color: rgba(245, 230, 211, 0.18) !important;
+}
+
+/* Spacer that takes the nav's place once it's fixed, so the page doesn't jump. */
+.nav-spacer { display: none; }
+.nav-spacer.is-active { display: block; height: 73px; }
+
+/* ----- Smooth scroll ---------------------------------------------------- */
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+/* ----- Accessibility: respect reduced motion --------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+  .hero-stage > *, .hero-photo { opacity: 1; }
+}
